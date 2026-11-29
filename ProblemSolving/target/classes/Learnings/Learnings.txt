@@ -964,5 +964,10 @@ To convert a Integer list to Integer array.
 Integer[] result = list.toArray(new Integer[0]);
 
 
-
+List direct initialization and assignment.
+List<Integer> list = new ArrayList<>(){
+ {
+  add(1);
+ }
+}
 
