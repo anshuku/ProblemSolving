@@ -971,3 +971,38 @@ List<Integer> list = new ArrayList<>(){
  }
 }
 
+
+Monotonic Queue
+For efficient insertion, deletion, retrieval of elements from the ends of a window. We can use monotonic queue (deque).
+We can implement it with a deque data structure. A monotonic data structure is one where the elements are always sorted.
+If we want a monotonic decreasing queue, it means all the elements in the queue are always sorted descending.
+When we want to add a new element x, we maintain the monotonic property by removing all elements less than x before adding x.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -90,6 +90,18 @@ public class P359LoggerRateLimiter {
 		}
 	}
 
+	// Pair can be here or inside LoggerRateLimiterQueueSet
+	// External Pair class does needs static access!
+	static class Pair<U, V> {
+		U first;
+		V second;
+
+		Pair(U first, V second) {
+			this.first = first;
+			this.second = second;
+		}
+	}
+
 	// Queue + Set
 	// The messages arrive in a chronological order, i.e. the timestamps are
 	// monotonically increasing (not strictly). Also it's possible that messages
@@ -129,6 +141,8 @@ public class P359LoggerRateLimiter {
 	// there are no duplicates.
 	public static class LoggerRateLimiterQueueSet {
 
+		// Pair can be here or outside
+		// Internal Pair class doesn't need any static
 		class Pair<U, V> {
 			U first;
 			V second;
@@ -172,6 +186,7 @@ public class P359LoggerRateLimiter {
 				return false;
 			}
 		}
+
 	}
 
 	public static void main(String[] args) {
