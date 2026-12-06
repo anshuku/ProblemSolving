@@ -85,8 +85,8 @@ public class P239SlidingWindowMaximum {
 	// elements in the current window. The reason we need to store the indices
 	// instead of the elements themselves is that we need to detect when elements
 	// leave the window due to sliding too far to the right. We use an array to
-	// store the result. By maintaing the monotonic decreasing property, the largest
-	// element in the window must always be the 1st element in the deque or
+	// store the result. By maintaining the monotonic decreasing property, the
+	// largest element in the window must always be the 1st element in the deque or
 	// nums[deque[0]].
 	// We initialize the 1st window with the 1st k elements maintaining the
 	// monotonic property. Then we iterate over the indices i in the range [k, n-1],
@@ -100,11 +100,11 @@ public class P239SlidingWindowMaximum {
 	// k indices in the deque when all the elements of a window are sorted in
 	// descending order. If there elements are not in that order, there will be some
 	// useless elements and the size of the deque would be less than k.
-	// As we consistently add the largest index to the start of the deque and remove
+	// As we consistently add the largest index to the end of the deque and remove
 	// some other indices that correspond to useless elements, we're storing indices
 	// in ascending order. When taking into account a window with the last element
-	// at index i - k, all the deque's elements are greater than i. Hence, the size
-	// of deque can never exceed k.
+	// at index i, all the deque's elements have indices which are greater than i-k.
+	// Hence, the size of deque can never exceed k.
 	// Time complexity - O(n), it's not O(n^2) even though there is a nested loop.
 	// Each element can only be added to the deque once, which means the deque is
 	// limited to n pushes. Every iteration of the while loop uses 1 pop, which
