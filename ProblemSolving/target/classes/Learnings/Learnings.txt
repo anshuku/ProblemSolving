@@ -1015,6 +1015,9 @@ where line[index] is not 0, signifies the value: index - shift exists in arr. Th
 from left to right, we can collect the values in sorted order.
 
 
+Sorting are similar in both cases, as we sort the 2d intervals array based on the 1st value of the array elements:
+Arrays.sort(intervals, (a, b) -> Integer.compare(a[0], b[0]));
+Arrays.sort(intervals, Comparator.comparingInt(a -> a[0]));
 
 
 
