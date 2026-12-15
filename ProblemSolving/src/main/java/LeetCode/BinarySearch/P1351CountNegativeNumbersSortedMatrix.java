@@ -89,6 +89,11 @@ public class P1351CountNegativeNumbersSortedMatrix {
 				} else {
 					start = mid + 1;
 				}
+//				if (arr[mid] >= 0) {
+//					start = mid + 1;
+//				} else {
+//					end = mid - 1;
+//				}
 			}
 
 			negatives += n - start;
