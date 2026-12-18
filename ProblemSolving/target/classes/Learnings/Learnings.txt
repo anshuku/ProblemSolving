@@ -1026,8 +1026,10 @@ is not constrained. Also, if the input is already sorted, this approach provides
 requires additional memory.
 
 
-
-
+The scenario where our task is to search for an element X from a given range (L, R) where all values >= X 
+satisfy it (or vice-versa), can be solved optimally with a binary search algorithm. In binary search, we 
+repeatedly divide the solution space where the answer could be in half until the range contains just 1 element.
+In Binary search, one should use the formula mid = l + (r-l)/2 to avoid overflow.
 
 
 
