@@ -28,12 +28,54 @@ public class P436FindRightInterval {
 		int[] resultBS = findRightIntervalBS(intervals);
 		System.out.println("Binary Search: The right interval indices are: " + Arrays.toString(resultBS));
 
+		int[] resultBSAlt = findRightIntervalBSAlt(intervals);
+		System.out.println("Binary Search Alt: The right interval indices are: " + Arrays.toString(resultBSAlt));
+
 		intervals = new int[][] { { 3, 4 }, { 2, 3 }, { 1, 2 } };
 		int[] resultTreeMap = findRightIntervalTreeMap(intervals);
 		System.out.println("Tree Map: The right interval indices are: " + Arrays.toString(resultTreeMap));
 
 		int[] result2Arrays = findRightInterval2Arrays(intervals);
 		System.out.println("2 Arrays: The right interval indices are: " + Arrays.toString(result2Arrays));
+	}
+
+	private static int[] findRightIntervalBS(int[][] intervals) {
+		int n = intervals.length;
+
+		int[] rightInterval = new int[n];
+
+		int[][] arr = new int[n][2];
+
+		int i = 0;
+		for (int[] array : intervals) {
+			arr[i][0] = array[0];
+			arr[i][1] = i++;
+		}
+
+		Arrays.sort(arr, (a, b) -> Integer.compare(a[0], b[0]));
+
+		for (i = 0; i < n; i++) {
+			int start = 0;
+			int end = n - 1;
+
+			int key = intervals[i][1];
+
+			while (start <= end) {
+				int mid = start + ((end - start) >> 1);
+
+				if (arr[mid][0] < key) {
+					start = mid + 1;
+				} else {
+					end = mid - 1;
+				}
+			}
+			if (start == n) {
+				rightInterval[i] = -1;
+			} else {
+				rightInterval[i] = arr[start][1];
+			}
+		}
+		return rightInterval;
 	}
 
 	// Binary Search
@@ -45,7 +87,7 @@ public class P436FindRightInterval {
 	// Time complexity - O(n*logn) for sorting the intervals and doing binary search
 	// for n entries which takes O(logn) time.
 	// Space complexity - O(n) for the map.
-	public static int[] findRightIntervalBS(int[][] intervals) {
+	public static int[] findRightIntervalBSAlt(int[][] intervals) {
 		int n = intervals.length;
 		int[] result = new int[n];
 		// Map is used to populate original array index
@@ -98,7 +140,7 @@ public class P436FindRightInterval {
 
 	// TreeMap - without sorting separately and without binary search
 	// TreeMap is a self balanced binary search tree or a Red Black tree.
-	// it also remains sorted in order of its keys. We store the start point of the
+	// It also remains sorted in order of its keys. We store the start point of the
 	// interval as the key and the index of the interval as the value.
 	// We iterate over intervals and get the end point of it. We use
 	// TreeMap.ceilingEntry(end_point) to either get the entry where the start index
@@ -131,14 +173,14 @@ public class P436FindRightInterval {
 	}
 
 	// 2 Arrays without binary search
-	// We maintain 2 arrays intervals which is sorted based on start points and
+	// We maintain 2 arrays: intervals which is sorted based on start points and
 	// endIntervals which is sorted based on the end points. We pick intervals one
 	// by one from endIntervals and then we scan the intervals in intervals array
 	// from left to right. If we get the index j from intervals array based on
 	// start(j) >= end(i) we know for the remaining intervals in endIntervals will
 	// have at least j as the correct index. For next (i+1)th interval from the
 	// endIntervals array, we can start scanning from jth index onwards. This is
-	// because end point for endIntervals[i+1] is bigger than endIntervals[i] and no
+	// because end point for endIntervals[i+1] is >= endIntervals[i] and no
 	// intervals from intervals[k] such that 0 < k < j satisfied the criteria
 	// earlier, and hence this won't happen for endIntervals[i+1] as well. If we
 	// reach the end of array j = intervals.length we put -1 at the right entry.
