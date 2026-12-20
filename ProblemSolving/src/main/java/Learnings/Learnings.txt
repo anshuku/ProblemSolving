@@ -1051,17 +1051,54 @@ and n searches are done.
 Space complexity - O(n) for using treemap.
 
 
+In Java's ArrayList, list.set(index, element) replaces the element at the specified 
+position with a new element and returns the old value that was previously there.
+public E set(int index, E element)
+• index: The zero-based position of the element to replace.
+• element: The new value to store at that index.
+• Returns: The element that was previously at index.
+
+Key Behaviors & Caveats
+• Size remains unchanged. Unlike add(index, element), set() overwrites an 
+existing slot rather than inserting a new one or shifting subsequent elements.
+• Constant time complexity. Because ArrayList is backed by an array, set() runs in O(1) time.
+• Index bounds check. It throws an IndexOutOfBoundsException if index < 0 or 
+index >= list.size(). You cannot use set() to append an element at list.size(), 
+nor on a newly initialized new ArrayList<>(capacity) whose size() is still 0.
+• Not a structural modification. Calling set() does not modify the list's 
+structure, meaning it will not trigger a ConcurrentModificationException if 
+used while iterating over the list with a standard Iterator or ListIterator.
 
 
+In Java's ArrayList, list.add(index, value) inserts the specified element at the given 
+index and shifts any existing elements at or after that position one step to the right.
+
+Key Behavior
+• Return Type: void (it modifies the list in place).
+• Shifting: Existing elements from index to size() - 1 have their indices incremented by 1.
+• Valid Index Range: 0 <= index <= list.size(). Passing index == list.size() 
+appends the element to the end, behaving identically to list.add(value).
+• Time Complexity: O(n) in the worst and average cases because elements 
+must be shifted in the underlying array (via System.arraycopy). It is O(1) 
+amortized only when inserting at the very end (index == list.size()).
+• Exception: Throws IndexOutOfBoundsException if index < 0 or index > list.size().
 
 
+Method				Behavior														List Size
+add(index, value)	Inserts the new element and shifts subsequent elements right.	Increases by 1
+set(index, value)	Overwrites/replaces the existing element at index.				Unchanged
 
 
+To convert a List<int[]> into an int[][]:
+List<int[]> intervals = new ArrayList<>();
+int[][] result = new int[intervals.size()][2];
+int idx = 0;
+for (int[] interval : intervals) {
+	result[idx++] = interval;
+}
 
+Or
 
-
-
-
-
+result = intervals.toArray(new int[0][]);
 
 
