@@ -1102,3 +1102,30 @@ Or
 result = intervals.toArray(new int[0][]);
 
 
+To get the ceiling for a number
+
+cool trick to round off the result of the division to the nearest integer greater than or equal to that element 
+which avoids the floating numbers and the potential precision loss, using divisionResult = (number + divisor - 1) / divisor.
+
+sum += (num + divisor - 1) / divisor;
+
+--Alternate
+sum += num / divisor;
+if (num % divisor != 0) {
+	sum += 1;
+}
+
+--Alternate
+if (sum % divisor == 0) {
+	sum += num / divisor;
+} else {
+	sum += num / divisor + 1;
+}
+
+--Alternate
+Has floating numbers and the potential precision loss.
+sum += Math.ceil((1.0 * num) / divisor);
+
+
+
+
