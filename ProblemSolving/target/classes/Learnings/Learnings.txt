@@ -1127,5 +1127,14 @@ Has floating numbers and the potential precision loss.
 sum += Math.ceil((1.0 * num) / divisor);
 
 
+To get a floting point value having decimals use below:
+double curr = 1.0 * dist[i] / speed;
+Or
+double curr = (double) dist[i] / speed;
+Or
+double curr = (double) dist[i] / (double) speed;
 
+To convert double value to int:
+double startD = 1.0 * sum / hour; // use (double) or 1.0 *
+int start = (int) startD;
 
