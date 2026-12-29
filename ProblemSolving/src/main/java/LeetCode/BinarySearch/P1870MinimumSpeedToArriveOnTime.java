@@ -1,4 +1,4 @@
-package LeetCode;
+package LeetCode.BinarySearch;
 
 /*
  * P1870. Minimum Speed to Arrive on Time - Medium
@@ -59,8 +59,8 @@ public class P1870MinimumSpeedToArriveOnTime {
 	// over every train to find the total time.
 	// We reduce the search space. Let's say the time required with speed s is t;
 	// then it can be easily proved that the time required with speed > s will
-	// always be less than or equal to t (in this case where there is a waiting time
-	// if for integer start hour for each train). In other words, a higher speed
+	// always be less than or equal to t (in this case where there maybe a waiting
+	// time for integer start hour for each train). In other words, a higher speed
 	// will always required less or equal time. This means if for a speed s, the
 	// time required is less than the time = given hour, then we don't need to look
 	// for the speeds > s as we need the smallest speed possible, in this case, the
