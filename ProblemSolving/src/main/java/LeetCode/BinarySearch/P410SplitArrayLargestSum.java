@@ -15,7 +15,7 @@ package LeetCode.BinarySearch;
  * > 0 <= nums[i] <= 10^6
  * > 1 <= k <= min(50, nums.length)
  * 
- * Approach - DP, Binary Search
+ * Approach - DP + Prefix Sum, Binary Search
  */
 public class P410SplitArrayLargestSum {
 
