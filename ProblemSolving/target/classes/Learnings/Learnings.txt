@@ -1138,3 +1138,7 @@ To convert double value to int:
 double startD = 1.0 * sum / hour; // use (double) or 1.0 *
 int start = (int) startD;
 
+
+The number of ways to partition n contiguous elements into m parts is (n-1)C(m-1)
+We can split at n - 1 positions and we must split at m - 1 positions to get m parts.
+
