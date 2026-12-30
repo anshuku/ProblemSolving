@@ -1034,6 +1034,15 @@ repeatedly divide the solution space where the answer could be in half until the
 In Binary search, one should use the formula mid = l + (r-l)/2 to avoid overflow.
 
 
+We see how we can apply binary search to solve a problem. Anytime we approach a problem using binary search, 
+we should consider these 3 common questions:
+> What is the search space?
+> How can we reduce the search space?
+> When can we return the result?
+
+We check this one by one. The boundaries of the search space are the minimum possible answer (lower boundary) 
+and the maximum possible answer (upper boundary). So, binary search will not miss any possible workable value.
+
 
 TreeMap.ceilingEntry
 TreeMap - We can find an element without sorting separately or using binary search.
