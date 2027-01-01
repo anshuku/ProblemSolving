@@ -1151,3 +1151,13 @@ int start = (int) startD;
 The number of ways to partition n contiguous elements into m parts is (n-1)C(m-1)
 We can split at n - 1 positions and we must split at m - 1 positions to get m parts.
 
+
+Ternary search
+Each time we divide the interval into 3 thirds. Compare 2 of them. If one is heavier, we'll search in it. 
+If they are equal, we'll search in the rest third. The idea is Balance Puzzle (https://en.wikipedia.org/wiki/Balance_puzzle)
+In each iteration, we only need the left subarray and the right subarray to be of equal length. Thus, setting the 
+length of each to be Math.ceil(length/3) will roughly eliminate roughly two thirds of the remaining array in each 
+iteration and hence make it faster.
+Time complexity - O(log 3 n)
+	 
+	 
