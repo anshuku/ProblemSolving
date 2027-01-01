@@ -56,7 +56,7 @@ public class P1231DivideChocolate {
 	// contiguous subarrays. This seems an optimization problem, where we need to
 	// find the best cutting plan. The cutting plan is the plan that distributes k+1
 	// contiguous pieces of chocolate bar with no leftover chunks of chocolate.
-	// In every distinct cutting plan,there is always a minimum value (sweetness of
+	// In every distinct cutting plan, there is always a minimum value (sweetness of
 	// the chocolate piece for us). Hence, we have a collection of all possible
 	// minimum values - we call it workable value from all cutting plans. Likewise,
 	// we call any minimum value that cannot result from a valid cutting plan an
@@ -104,7 +104,7 @@ public class P1231DivideChocolate {
 	// value.
 	// Example: If we have chocolate bar of 9 chunks: [1,2,3,4,5,6,7,8,9] and we
 	// need to cut it into 5 pieces for me and friends. We determine the min x
-	// (workable value). We consider x = 5 or every peice should have a combined
+	// (workable value). We consider x = 5 or every piece should have a combined
 	// sweetness of at least 5. We start from left side of the bar and count the
 	// total sweetness accumulated so far. We ensure this piece has sweetness >= 5.
 	// We take the 3rd chunk into account, the total sweetness = 6 which is not less
@@ -114,8 +114,8 @@ public class P1231DivideChocolate {
 	// which is >= 5 so we give it off. We then give 6th chunk with sweetness = 6 to
 	// 3rd, 7th chunk having sweetness = 7 to 4th and 8th and 9th chunk having
 	// sweetness = 8+9 = 17 to 5th person. Hence, every person gets sweetness >= 5.
-	// Now we know that 5 works, we try a larger value. We select 8 as the minimum
-	// value. So every piece should have a sweetness >= 8.
+	// Now we know that 5 works, we try a larger value.
+	// We select 8 as the min value. So every piece should have a sweetness >= 8.
 	// The 1st person receives uptil 4th chunk with sweetness 1+2+3+4 = 10, 2nd
 	// person receives uptil 6th chunk with sweetness 5+6 = 11, 3rd person receives
 	// uptil 8th chunk with sweetness 7+8 = 15, and 4th person receives the last
@@ -188,7 +188,7 @@ public class P1231DivideChocolate {
 	// eliminate the search space [left, mid) and continue searching on the
 	// remaining interval [mid, right]. Accordingly, we will reassign the left
 	// boundary left = mid.
-	// On the other hand, if we can't cut the chocolate into k+1 pieces with
+	// On the other hand, if we can't cut the chocolate bar into k+1 pieces with
 	// sweetness no less than mid, this means the current value mid is too large. So
 	// we eliminate the search space [mid, right] and continue searching on the
 	// remaining half [left, mid) containing values < mid. Therefore, we reassign
